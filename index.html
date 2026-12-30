@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Компас — карточка эксперимента</title>
+<style>
+:root { color-scheme:light; --ink:#17302a; --muted:#4b6258; --paper:#f5f4ed; --panel:#fffefa; --line:#d5ded3; --green:#175847; --hero:#153830; --lime:#dcf3a5; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.53 "Segoe UI",sans-serif; }
+main { width:min(1136px, calc(100% - 48px)); margin:0 auto 36px; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; }
+.brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:750; }
+.mark { position:relative; border:1px solid var(--green); width:24px; height:24px; border-radius:50%; }
+.mark:after { content:""; position:absolute; inset:4px 8px; background:var(--green); transform:rotate(38deg); clip-path:polygon(50% 0,100% 62%,50% 100%,0 38%); }
+nav { display:flex; gap:5px; background:#e9ede3; border:1px solid var(--line); padding:3px; border-radius:10px; }
+button { font:inherit; font-weight:650; cursor:pointer; padding:8px 14px; border:1px solid transparent; border-radius:7px; color:var(--green); background:transparent; }
+nav [aria-pressed="true"] { background:var(--panel); border-color:var(--line); color:var(--ink); }
+button:hover { text-decoration:underline; text-underline-offset:3px; }
+:focus-visible { outline:2px solid #177e66; outline-offset:3px; }
+.hero { background:var(--hero); border-radius:16px; color:#f8fbef; position:relative; overflow:hidden; padding:24px 33px 28px; }
+.hero-note { font-size:12px; font-weight:650; color:var(--lime); margin:0 0 8px; }
+h1 { margin:0; font-size:clamp(30px,5.1vw,53px); font-weight:730; line-height:1.04; letter-spacing:-.05em; }
+.hero p:last-of-type { margin:12px 0 0; color:#dae9df; max-width:620px; }
+.bearing { position:absolute; width:150px; height:150px; top:8px; right:40px; border:1px solid #587b6e; border-radius:50%; background:repeating-radial-gradient(circle,transparent 0 23px,#587b6e 24px,transparent 25px 49px); pointer-events:none; }
+.bearing:after { content:""; width:22px; height:85px; background:var(--lime); position:absolute; top:30px; left:63px; transform:rotate(37deg); clip-path:polygon(50% 0,100% 62%,50% 100%,0 38%); }
+.notice { color:var(--muted); font-size:13px; margin:13px 0 16px; }
+.layout { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; align-items:start; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:18px 20px; }
+h2 { margin:0 0 13px; font-size:22px; line-height:1.2; letter-spacing:-.025em; }
+label { display:block; font-size:13px; font-weight:650; margin:0 0 5px; }
+.field + .field { margin-top:10px; }
+input, textarea, select { font:inherit; color:var(--ink); display:block; width:100%; padding:8px 10px; border:1px solid #c8d4c8; background:#fbfcf8; border-radius:7px; }
+textarea { min-height:59px; resize:vertical; }
+::placeholder { color:#536b60; opacity:1; }
+.hint { color:var(--muted); margin:0 0 12px; font-size:13px; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
+.primary { background:var(--green); color:#fff; }
+#message { margin:0; font-size:13px; color:var(--muted); }
+@media(max-width:760px) { .layout { grid-template-columns:1fr; } .bearing { display:none; } .hero { padding:24px; } main { width:calc(100% - 28px); } }
+@media(prefers-reduced-motion:no-preference) { button { transition:background-color .15s; } }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>Компас</div>
+  <nav aria-label="Выбор карточки">
+    <button id="example-tab" type="button" aria-pressed="true">Пример</button>
+    <button id="personal-tab" type="button" aria-pressed="false">Моя карточка</button>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="heading">
+  <p class="hero-note">Рабочий прототип</p>
+  <h1 id="heading">Карточка эксперимента</h1>
+  <p>Зафиксируй, что даёт основание попробовать, какой шаг ты сделаешь и что будет считаться результатом.</p>
+  <span class="bearing" aria-hidden="true"></span>
+</section>
+<p id="context" class="notice">Вымышленный учебный пример. Можно изменить поля и сохранить свой вариант.</p>
+
+<form id="card">
+  <div class="layout">
+    <section class="panel" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Возможность и проверка</h2>
+      <div class="field"><label for="opportunity">Что может открыться</label><input id="opportunity" name="opportunity" required placeholder="Например, совместный исследовательский проект"></div>
+      <div class="field"><label for="source">Источник или наблюдение</label><textarea id="source" name="source" rows="2" required placeholder="Вставь выдержку, ссылку или описание наблюдения"></textarea></div>
+      <div class="field"><label for="step">Один проверочный шаг</label><textarea id="step" name="step" rows="2" required placeholder="Конкретное действие, которое можно выполнить за пару часов"></textarea></div>
+      <div class="field"><label for="deadline">Срок проверки <span class="hint">(необязательно)</span></label><input id="deadline" name="deadline" placeholder="Например, до конца недели"></div>
+      <div class="field"><label for="signal">Что будет сигналом успеха</label><input id="signal" name="signal" required placeholder="Например, получу предложение о конкретном совместном прогоне"></div>
+    </section>
+    <section class="panel" aria-labelledby="result-heading">
+      <h2 id="result-heading">Ход проверки</h2>
+      <p class="hint">После действия запиши, что произошло и на чём основан вывод.</p>
+      <div class="field">
+        <label for="status">Статус</label>
+        <select id="status" name="status">
+          <option value="planned">Запланировано</option>
+          <option value="active">В процессе</option>
+          <option value="positive">Подтвердилось</option>
+          <option value="negative">Не подтвердилось</option>
+          <option value="inconclusive">Недостаточно данных</option>
+        </select>
+      </div>
+      <div class="field"><label for="evidence">Что произошло</label><textarea id="evidence" name="evidence" rows="3" placeholder="Ответ, ссылка на артефакт или отметка об истечении срока"></textarea></div>
+      <div class="field"><label for="followup">Какая возможность появилась дальше</label><textarea id="followup" name="followup" rows="2" placeholder="Заполни, если появился конкретный следующий шаг"></textarea></div>
+    </section>
+  </div>
+  <div class="actions">
+    <button class="primary" type="submit">Сохранить карточку</button>
+    <p id="message" role="status">Карточка сохраняется в этом браузере.</p>
+  </div>
+</form>
+</main>
+<script>
+const example = {
+  opportunity: "Совместный эксперимент по рекомендательным системам",
+  source: "Вымышленное объявление исследовательского трека: «Пришлите воспроизводимое сравнение двух методов».",
+  step: "Сделать одно воспроизводимое сравнение и отправить короткую записку организаторам.",
+  deadline: "Подготовить за вечер, ждать ответ неделю",
+  signal: "Организаторы предложили конкретный совместный прогон.",
+  status: "planned",
+  evidence: "",
+  followup: ""
+};
+const personal = {
+  opportunity: "", source: "", step: "", deadline: "", signal: "", status: "planned", evidence: "", followup: ""
+};
+const storageKey = "kompas-experiment-cards-v1";
+const defaults = {example, personal};
+function restore() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) || {};
+  } catch {
+    return {};
+  }
+}
+const saved = restore();
+const drafts = {
+  example: {...example, ...saved.example},
+  personal: {...personal, ...saved.personal}
+};
+const closed = ["positive", "negative", "inconclusive"];
+const form = document.querySelector("#card");
+const context = document.querySelector("#context");
+const message = document.querySelector("#message");
+const exampleTab = document.querySelector("#example-tab");
+const personalTab = document.querySelector("#personal-tab");
+const statusField = form.elements.namedItem("status");
+const evidenceField = form.elements.namedItem("evidence");
+let active = "example";
+
+function updateEvidenceRequirement() {
+  evidenceField.required = closed.includes(statusField.value);
+}
+function readForm() {
+  return Object.fromEntries(new FormData(form));
+}
+function showCard(key) {
+  active = key;
+  for (const [name, defaultValue] of Object.entries(defaults[key])) {
+    form.elements.namedItem(name).value = drafts[key][name] ?? defaultValue;
+  }
+  exampleTab.setAttribute("aria-pressed", String(key === "example"));
+  personalTab.setAttribute("aria-pressed", String(key === "personal"));
+  context.textContent = key === "example"
+    ? "Вымышленный учебный пример. Можно изменить поля и сохранить свой вариант."
+    : "Личная карточка. Заполни её своей возможностью и сохрани.";
+  message.textContent = "Карточка сохраняется в этом браузере.";
+  updateEvidenceRequirement();
+}
+function switchCard(key) {
+  if (key === active) return;
+  drafts[active] = readForm();
+  showCard(key);
+}
+exampleTab.addEventListener("click", () => switchCard("example"));
+personalTab.addEventListener("click", () => switchCard("personal"));
+statusField.addEventListener("change", updateEvidenceRequirement);
+form.addEventListener("input", () => {
+  message.textContent = "Есть несохранённые изменения.";
+});
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  drafts[active] = readForm();
+  saved[active] = drafts[active];
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+    message.textContent = "Карточка сохранена.";
+  } catch {
+    message.textContent = "Браузер заблокировал сохранение. Карточка доступна до закрытия страницы.";
+  }
+});
+showCard(active);
+</script>
+</body>
+</html>
